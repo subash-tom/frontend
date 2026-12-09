@@ -1,0 +1,41 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:20000/api/v1
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ../Sece-Final_Project-Backend
+      dockerfile: Dockerfile
+    ports:
+      - "20000:20000"
+    environment:
+      NODE_ENV: production
+      port: 20000
+      dbname: mongodb://mongo:27017/sri-eshwar-final-project
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-change-me}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mongodb_data:
