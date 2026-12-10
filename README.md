@@ -1,14 +1,16 @@
-# PulseWorks Student Frontend
-
-This is a separate student starter copied from `frontend`. The original frontend is unchanged.
-
-The pages and styling are included, but there are no backend requests or authentication checks. Look for `TODO` comments in `src/` to find the functions students can implement.
+# PulseWorks Frontend
 
 ## Run the frontend
+
+Set `VITE_API_URL` to the backend API URL. For local development, create `.env`
+from `.env.example`; the default URL is `http://localhost:20000/api/v1`.
 
 ```sh
 npm install
 npm run dev
 ```
 
-The API client placeholder is in `src/services/api.js`. Add frontend-to-backend integration there when you are ready.
+For a Vercel deployment, set `VITE_API_URL` in the project environment variables
+to `https://<backend-domain>/api/v1`, then redeploy. The frontend uses
+credentialed requests for the backend's HTTP-only authentication cookie, so
+configure the backend's `FRONTEND_URL` to the deployed frontend origin.
